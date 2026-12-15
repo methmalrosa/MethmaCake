@@ -193,9 +193,9 @@
           <h2 class="font-display text-4xl sm:text-5xl">Let's make it<br><span class="italic text-rose">a sweet one.</span></h2>
           <p class="mt-6 max-w-md leading-8 text-muted">Ready to order or have a question? Send us a message with your celebration details. We'd love to hear from you.</p>
           <div class="mt-9 space-y-5 text-sm">
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="instagram" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">INSTAGRAM</p><a id="instagramLink" href="#" class="font-semibold hover:text-rose">@your_instagram</a></div></div>
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="phone" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">PHONE / WHATSAPP</p><a id="phoneLink" href="#" class="font-semibold hover:text-rose">Add your phone number</a></div></div>
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">LOCATION</p><p id="locationText" class="font-semibold">Add your city / service area</p></div></div>
+            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="facebook" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">FACEBOOK</p><a id="facebookLink" href="https://www.facebook.com/share/1Af3zU1Tmg/" target="_blank" rel="noopener" class="font-semibold hover:text-rose">Visit Methma Cake on Facebook</a></div></div>
+            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="phone" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">PHONE / WHATSAPP</p><a id="phoneLink" href="#" class="font-semibold hover:text-rose">+94 77 476 8708</a></div></div>
+            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">LOCATION</p><p id="locationText" class="font-semibold">Negombo, Sri Lanka</p></div></div>
           </div>
         </div>
 
@@ -227,16 +227,14 @@
 
   <script>
     // QUICK CUSTOMISATION: replace these sample details with the real business details.
-    const BUSINESS_EMAIL = "your-email@example.com";
-    const WHATSAPP_NUMBER = ""; // International format, digits only, e.g. 393331234567
-    const INSTAGRAM_URL = "#";
-    const INSTAGRAM_HANDLE = "@your_instagram";
-    const PHONE_DISPLAY = "Add your phone number";
-    const LOCATION = "Add your city / service area";
+    const BUSINESS_EMAIL = "your-email@example.com"; // Replace with your business email
+    const WHATSAPP_NUMBER = "94774768708";
+    const FACEBOOK_URL = "https://www.facebook.com/share/1Af3zU1Tmg/";
+    const PHONE_DISPLAY = "+94 77 476 8708";
+    const LOCATION = "Negombo, Sri Lanka";
 
     document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("instagramLink").textContent = INSTAGRAM_HANDLE;
-    document.getElementById("instagramLink").href = INSTAGRAM_URL;
+    document.getElementById("facebookLink").href = FACEBOOK_URL;
     document.getElementById("locationText").textContent = LOCATION;
 
     const phoneLink = document.getElementById("phoneLink");
