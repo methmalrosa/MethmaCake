@@ -270,10 +270,11 @@
       );
       const message = document.getElementById("formMessage");
       if (BUSINESS_EMAIL === "methmacake@gmail.com") {
-        message.textContent = "Please add your business email in the BUSINESS_EMAIL setting in the script to receive enquiries.";
-        message.classList.remove("hidden");
-        return;
-      }
+  message.textContent =
+    "Please add your business email in the BUSINESS_EMAIL setting in the script.";
+  message.classList.remove("hidden");
+  return;
+}
       message.textContent = "Your email app should open with the enquiry ready to send.";
       message.classList.remove("hidden");
       window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
