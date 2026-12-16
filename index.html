@@ -269,9 +269,8 @@
         `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nOccasion: ${form.get("occasion")}\n\nCake details:\n${form.get("message")}`
       );
       const message = document.getElementById("formMessage");
-      if (BUSINESS_EMAIL === "methmacake@gmail.com") {
-  message.textContent =
-    "Please add your business email in the BUSINESS_EMAIL setting in the script.";
+ if (!BUSINESS_EMAIL.trim()) {
+  message.textContent = "Please configure a business email address.";
   message.classList.remove("hidden");
   return;
 }
