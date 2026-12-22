@@ -1,294 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fff8f4" />
-  <meta name="description" content="Methma Cake — handcrafted cakes, made with love for your sweetest celebrations." />
-  <title>Methma Cake | Made for Your Sweetest Moments</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <!-- Lucide icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#fff8f4',
-            blush: '#f6dcd5',
-            rose: '#bd766e',
-            cocoa: '#49332f',
-            muted: '#8b7771'
-          },
-          fontFamily: {
-            sans: ['DM Sans', 'sans-serif'],
-            display: ['Playfair Display', 'serif']
-          },
-          boxShadow: {
-            soft: '0 18px 55px rgba(91, 56, 48, .10)'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; }
-    .font-display { font-family: 'Playfair Display', serif; }
-    .hero-image { background-image: linear-gradient(90deg, rgba(35,22,19,.58), rgba(35,22,19,.08)), url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=2000&q=85'); }
-    .menu-open { overflow: hidden; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-  </style>
-</head>
-<body class="bg-cream text-cocoa">
-  <!-- Announcement bar -->
-  <div class="bg-cocoa px-4 py-2 text-center text-xs tracking-[.16em] text-white sm:text-sm">
-    We promise you. The perfect unusual cake for your special moment
-  </div>
-
-  <!-- Navigation -->
-  <header class="sticky top-0 z-50 border-b border-rose/10 bg-cream/95 backdrop-blur-md">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
-      <a href="#home" class="leading-tight">
-        <span class="font-display text-2xl font-bold tracking-tight sm:text-3xl">Methma<span class="text-rose">.</span></span>
-        <span class="block text-[9px] tracking-[.32em] text-muted">CAKE STUDIO</span>
-      </a>
-
-      <div class="hidden items-center gap-8 text-sm font-medium md:flex">
-        <a class="transition hover:text-rose" href="#home">Home</a>
-        <a class="transition hover:text-rose" href="#about">Our Story</a>
-        <a class="transition hover:text-rose" href="#collection">Cakes</a>
-        <a class="transition hover:text-rose" href="#why-us">Why Methma Cake</a>
-        <a class="transition hover:text-rose" href="#contact">Contact</a>
-      </div>
-
-      <a href="#contact" class="hidden rounded-full bg-rose px-5 py-3 text-xs font-semibold tracking-wide text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-cocoa md:inline-flex">
-        ORDER YOUR CAKE <span class="ml-2">↗</span>
-      </a>
-
-      <button id="menuButton" class="rounded-full border border-rose/20 p-2 md:hidden" aria-label="Open menu" aria-expanded="false">
-        <i data-lucide="menu" class="h-5 w-5"></i>
-      </button>
-    </nav>
-    <div id="mobileMenu" class="hidden border-t border-rose/10 bg-cream px-6 py-5 md:hidden">
-      <div class="flex flex-col gap-4 text-sm font-medium">
-        <a href="#home">Home</a><a href="#about">Our Story</a><a href="#collection">Cakes</a><a href="#why-us">Why Methma</a><a href="#contact">Contact & Orders</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero -->
-    <section id="home" class="hero-image relative flex min-h-[660px] items-center bg-cover bg-center sm:min-h-[720px]">
-      <div class="mx-auto w-full max-w-7xl px-6 py-24 lg:px-8">
-        <div class="max-w-2xl text-white">
-          <p class="mb-6 flex items-center gap-3 text-xs font-semibold tracking-[.28em] text-white/85 sm:text-sm">
-            <span class="h-px w-10 bg-blush"></span> A LITTLE JOY IN EVERY SLICE
-          </p>
-          <h1 class="font-display text-5xl leading-[1.08] sm:text-6xl lg:text-7xl">Made for your<br><span class="italic text-blush">sweetest</span> moments.</h1>
-          <p class="mt-7 max-w-lg text-base leading-8 text-white/85 sm:text-lg">Beautifully handcrafted cakes, thoughtful details and delicious flavours — made to make your celebrations unforgettable.</p>
-          <div class="mt-10 flex flex-wrap gap-4">
-            <a href="#collection" class="rounded-full bg-blush px-7 py-4 text-sm font-semibold text-cocoa transition hover:-translate-y-1 hover:bg-white">Explore our cakes <span class="ml-2">↗</span></a>
-            <a href="#about" class="rounded-full border border-white/60 px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10">Discover our story</a>
-          </div>
-          <div class="mt-16 flex items-center gap-4 text-xs tracking-widest text-white/75">
-            <span class="h-px w-12 bg-white/50"></span> BAKED WITH CARE · SHARED WITH LOVE
-          </div>
-        </div>
-      </div>
-      <div class="absolute bottom-8 right-8 hidden items-center gap-3 text-xs tracking-widest text-white/75 lg:flex">
-        <span>SCROLL TO DISCOVER</span><i data-lucide="arrow-down" class="h-4 w-4"></i>
-      </div>
-    </section>
-
-    <!-- Intro strip -->
-    <section class="border-b border-rose/10 bg-white">
-      <div class="mx-auto grid max-w-7xl gap-7 px-6 py-9 text-center sm:grid-cols-3 lg:px-8">
-        <div class="flex items-center justify-center gap-3"><i data-lucide="heart" class="h-5 w-5 text-rose"></i><span class="text-sm font-medium">Made with love</span></div>
-        <div class="flex items-center justify-center gap-3"><i data-lucide="cake-slice" class="h-5 w-5 text-rose"></i><span class="text-sm font-medium">Beautifully handcrafted</span></div>
-        <div class="flex items-center justify-center gap-3"><i data-lucide="sparkles" class="h-5 w-5 text-rose"></i><span class="text-sm font-medium">Moments made memorable</span></div>
-      </div>
-    </section>
-
-    <!-- Story -->
-    <section id="about" class="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 lg:grid-cols-2 lg:gap-24 lg:px-8 lg:py-32">
-      <div class="reveal relative mx-auto w-full max-w-xl">
-        <img class="h-[460px] w-full rounded-[190px_190px_18px_18px] object-cover shadow-soft sm:h-[560px]" src="https://images.unsplash.com/photo-1557308536-ee471ef2c390?auto=format&fit=crop&w=1100&q=85" alt="Elegant handcrafted cake decorated with flowers" loading="lazy">
-        <div class="absolute -bottom-7 -right-3 rounded-2xl bg-blush px-6 py-5 shadow-soft sm:-right-8">
-          <p class="font-display text-3xl italic">Made fresh</p><p class="mt-1 text-[10px] tracking-[.2em] text-muted">WITH A PERSONAL TOUCH</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <p class="mb-5 text-xs font-semibold tracking-[.25em] text-rose">A SWEET LITTLE STORY</p>
-        <h2 class="font-display text-4xl leading-tight sm:text-5xl">More than cake.<br><span class="italic text-rose">A reason to celebrate.</span></h2>
-        <p class="mt-7 leading-8 text-muted">At Methma Cake, we believe every celebration deserves something special. From the first swirl of frosting to the final finishing touch, each cake is created with care, creativity and a whole lot of love.</p>
-        <p class="mt-4 leading-8 text-muted">Whether it’s a birthday, a milestone or a simple get-together, we’re here to add a little extra sweetness to your moment.</p>
-        <a href="#contact" class="mt-9 inline-flex items-center gap-3 border-b border-rose pb-2 text-sm font-semibold text-cocoa transition hover:gap-5">Let's make something special <i data-lucide="arrow-right" class="h-4 w-4 text-rose"></i></a>
-      </div>
-    </section>
-
-    <!-- Collection -->
-    <section id="collection" class="bg-[#f8eee9] py-24 lg:py-28">
-      <div class="mx-auto max-w-7xl px-6 lg:px-8">
-        <div class="reveal mx-auto mb-14 max-w-2xl text-center">
-          <p class="mb-4 text-xs font-semibold tracking-[.25em] text-rose">A TASTE OF HAPPINESS</p>
-          <h2 class="font-display text-4xl sm:text-5xl">Our sweet collection</h2>
-          <p class="mt-5 leading-7 text-muted">A little inspiration for your next celebration. Choose a favourite or tell us what you have in mind.</p>
-        </div>
-        <div class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="reveal group overflow-hidden rounded-2xl bg-white shadow-soft transition duration-500 hover:-translate-y-2">
-            <div class="overflow-hidden"><img class="h-72 w-full object-cover transition duration-700 group-hover:scale-105" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Chocolate celebration cake" loading="lazy"></div>
-            <div class="p-7"><p class="text-[10px] font-semibold tracking-[.2em] text-rose">RICH & INDULGENT</p><h3 class="mt-2 font-display text-2xl">Celebration Cakes</h3><p class="mt-3 text-sm leading-6 text-muted">The centrepiece your special day deserves, finished with beautiful details.</p></div>
-          </article>
-          <article class="reveal group overflow-hidden rounded-2xl bg-white shadow-soft transition duration-500 hover:-translate-y-2">
-            <div class="overflow-hidden"><img class="h-72 w-full object-cover transition duration-700 group-hover:scale-105" src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=900&q=85" alt="Cupcakes with delicate frosting" loading="lazy"></div>
-            <div class="p-7"><p class="text-[10px] font-semibold tracking-[.2em] text-rose">SMALL BITES, BIG JOY</p><h3 class="mt-2 font-display text-2xl">Cupcakes & Treats</h3><p class="mt-3 text-sm leading-6 text-muted">Little bites of happiness, perfect for sharing, gifting and enjoying.</p></div>
-          </article>
-          <article class="reveal group overflow-hidden rounded-2xl bg-white shadow-soft transition duration-500 hover:-translate-y-2 sm:col-span-2 lg:col-span-1">
-            <div class="overflow-hidden"><img class="h-72 w-full object-cover transition duration-700 group-hover:scale-105" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=85" alt="Elegant decorated birthday cake" loading="lazy"></div>
-            <div class="p-7"><p class="text-[10px] font-semibold tracking-[.2em] text-rose">MADE JUST FOR YOU</p><h3 class="mt-2 font-display text-2xl">Custom Creations</h3><p class="mt-3 text-sm leading-6 text-muted">Your idea, your colours, your occasion — let's bring your cake vision to life.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why us -->
-    <section id="why-us" class="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-28">
-      <div class="reveal text-center">
-        <p class="mb-4 text-xs font-semibold tracking-[.25em] text-rose">THE METHMA TOUCH</p>
-        <h2 class="font-display text-4xl sm:text-5xl">The little things matter.</h2>
-      </div>
-      <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="reveal text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="heart-handshake" class="h-6 w-6"></i></div><h3 class="mt-5 font-display text-xl">Made with love</h3><p class="mt-3 text-sm leading-6 text-muted">Care and attention in every little detail.</p></div>
-        <div class="reveal text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="palette" class="h-6 w-6"></i></div><h3 class="mt-5 font-display text-xl">Personal designs</h3><p class="mt-3 text-sm leading-6 text-muted">A cake that feels uniquely yours.</p></div>
-        <div class="reveal text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="cake" class="h-6 w-6"></i></div><h3 class="mt-5 font-display text-xl">Sweet moments</h3><p class="mt-3 text-sm leading-6 text-muted">Created to make your celebrations memorable.</p></div>
-        <div class="reveal text-center"><div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="message-circle-heart" class="h-6 w-6"></i></div><h3 class="mt-5 font-display text-xl">Here to help</h3><p class="mt-3 text-sm leading-6 text-muted">Let's talk through your ideas and plans.</p></div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="px-6 pb-24 lg:px-8">
-      <div class="reveal relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-cocoa px-7 py-16 text-center text-white sm:px-16 sm:py-20">
-        <div class="absolute -left-16 -top-20 h-64 w-64 rounded-full border border-white/10"></div>
-        <div class="absolute -bottom-28 -right-10 h-80 w-80 rounded-full border border-white/10"></div>
-        <p class="relative text-xs font-semibold tracking-[.25em] text-blush">YOUR CELEBRATION STARTS HERE</p>
-        <h2 class="relative mx-auto mt-5 max-w-2xl font-display text-4xl leading-tight sm:text-5xl">Have a sweet idea<br><span class="italic text-blush">in mind?</span></h2>
-        <p class="relative mx-auto mt-5 max-w-lg text-sm leading-7 text-white/70">Tell us what you're celebrating and let's create a cake worth remembering.</p>
-        <a href="#contact" class="relative mt-8 inline-flex rounded-full bg-blush px-8 py-4 text-sm font-semibold text-cocoa transition hover:-translate-y-1 hover:bg-white">Let's talk cake <span class="ml-2">↗</span></a>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="bg-white py-24">
-      <div class="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-2 lg:px-8">
-        <div class="reveal">
-          <p class="mb-4 text-xs font-semibold tracking-[.25em] text-rose">GET IN TOUCH</p>
-          <h2 class="font-display text-4xl sm:text-5xl">Let's make it<br><span class="italic text-rose">a sweet one.</span></h2>
-          <p class="mt-6 max-w-md leading-8 text-muted">Ready to order or have a question? Send us a message with your celebration details. We'd love to hear from you.</p>
-          <div class="mt-9 space-y-5 text-sm">
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="facebook" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">FACEBOOK</p><a id="facebookLink" href="https://www.facebook.com/share/1Af3zU1Tmg/" target="_blank" rel="noopener" class="font-semibold hover:text-rose">Visit Methma Cake on Facebook</a></div></div>
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="phone" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">PHONE / WHATSAPP</p><a id="phoneLink" href="#" class="font-semibold hover:text-rose">+94 77 476 8708</a></div></div>
-            <div class="flex items-center gap-4"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-blush text-rose"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><p class="text-xs text-muted">LOCATION</p><p id="locationText" class="font-semibold">Negombo, Sri Lanka</p></div></div>
-          </div>
-        </div>
-
-        <form id="orderForm" class="reveal rounded-3xl bg-cream p-7 sm:p-9">
-          <h3 class="font-display text-2xl">Send an enquiry</h3>
-          <p class="mt-2 text-sm text-muted">Share a few details and we'll be in touch.</p>
-          <div class="mt-7 grid gap-5 sm:grid-cols-2">
-            <label class="text-xs font-semibold text-cocoa">Your name<input required name="name" type="text" placeholder="Name" class="mt-2 w-full rounded-xl border border-rose/15 bg-white px-4 py-3 text-sm font-normal outline-none transition focus:border-rose"></label>
-            <label class="text-xs font-semibold text-cocoa">Email address<input required name="email" type="email" placeholder="you@example.com" class="mt-2 w-full rounded-xl border border-rose/15 bg-white px-4 py-3 text-sm font-normal outline-none transition focus:border-rose"></label>
-            <label class="text-xs font-semibold text-cocoa sm:col-span-2">What are you celebrating?<select name="occasion" class="mt-2 w-full rounded-xl border border-rose/15 bg-white px-4 py-3 text-sm font-normal outline-none focus:border-rose"><option>Birthday</option><option>Wedding / Engagement</option><option>Anniversary</option><option>Baby shower</option><option>Other special occasion</option></select></label>
-            <label class="text-xs font-semibold text-cocoa sm:col-span-2">Tell us about your cake<textarea required name="message" rows="4" placeholder="Date, flavour, size, design ideas..." class="mt-2 w-full resize-y rounded-xl border border-rose/15 bg-white px-4 py-3 text-sm font-normal outline-none transition focus:border-rose"></textarea></label>
-          </div>
-          <button type="submit" class="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-rose px-6 py-4 text-sm font-semibold text-white transition hover:bg-cocoa">Send enquiry <i data-lucide="arrow-up-right" class="h-4 w-4"></i></button>
-          <p id="formMessage" class="mt-4 hidden text-center text-xs leading-5 text-muted"></p>
-          <p class="mt-3 text-center text-[10px] text-muted"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-[#382824] px-6 py-10 text-white lg:px-8">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-      <div><p class="font-display text-2xl">Methma<span class="text-blush">.</span></p><p class="mt-1 text-[10px] tracking-[.25em] text-white/50">CAKE STUDIO</p></div>
-      <p class="text-xs text-white/60">Handcrafted with love. Shared with happiness.</p>
-      <p class="text-xs text-white/50">© <span id="year"></span> Methma Cake. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <script>
-    // QUICK CUSTOMISATION: replace these sample details with the real business details.
-    const BUSINESS_EMAIL = "methmacake@gmail.com"; // Replace with your business email
-    const WHATSAPP_NUMBER = "94774768708";
-    const FACEBOOK_URL = "https://www.facebook.com/share/1Af3zU1Tmg/";
-    const PHONE_DISPLAY = "+94 77 476 8708";
-    const LOCATION = "Negombo, Sri Lanka";
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("facebookLink").href = FACEBOOK_URL;
-    document.getElementById("locationText").textContent = LOCATION;
-
-    const phoneLink = document.getElementById("phoneLink");
-    phoneLink.textContent = PHONE_DISPLAY;
-    if (WHATSAPP_NUMBER) {
-      phoneLink.href = `https://wa.me/${WHATSAPP_NUMBER}`;
-      phoneLink.target = "_blank";
-      phoneLink.rel = "noopener";
-    }
-
-    const menuButton = document.getElementById("menuButton");
-    const mobileMenu = document.getElementById("mobileMenu");
-    menuButton.addEventListener("click", () => {
-      const isOpen = !mobileMenu.classList.contains("hidden");
-      mobileMenu.classList.toggle("hidden");
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      menuButton.innerHTML = isOpen ? '<i data-lucide="menu" class="h-5 w-5"></i>' : '<i data-lucide="x" class="h-5 w-5"></i>';
-      lucide.createIcons();
-    });
-    mobileMenu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      mobileMenu.classList.add("hidden");
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
-      lucide.createIcons();
-    }));
-
-    document.getElementById("orderForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const form = new FormData(event.currentTarget);
-      const subject = encodeURIComponent(`Cake enquiry from ${form.get("name")}`);
-      const body = encodeURIComponent(
-        `Name: ${form.get("name")}\nEmail: ${form.get("email")}\nOccasion: ${form.get("occasion")}\n\nCake details:\n${form.get("message")}`
-      );
-      const message = document.getElementById("formMessage");
- if (!BUSINESS_EMAIL.trim()) {
-  message.textContent = "Please configure a business email address.";
-  message.classList.remove("hidden");
-  return;
-}
-      message.textContent = "Your email app should open with the enquiry ready to send.";
-      message.classList.remove("hidden");
-      window.location.href = `mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-    });
-
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-    lucide.createIcons();
-  </script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Methma Cake | Custom cakes in Negombo</title>
+<meta name="description" content="Methma Cake: handcrafted wedding, birthday and celebration cakes in Negombo, made with love.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap">
+<style>
+:root{color-scheme:light;--cream:#fff8f4;--blush:#f6dcd5;--rose:#a4564e;--cocoa:#49332f;--muted:#705a54;--line:#bd766e40}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--cocoa);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.6vw,72px)}h2{font-size:clamp(34px,4vw,50px)}h3{font-size:25px}
+h1 em,h2 em{color:var(--rose)}p{margin:0;max-width:60ch}section p{color:var(--muted)}a{color:inherit}svg,img{display:block;width:100%}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}.band{padding-block:clamp(60px,8vw,116px)}
+.ic{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--blush);fill:none;stroke:var(--rose);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 28px;border-radius:30px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;font:600 16px "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cocoa)}.btn.o{background:none;color:var(--cocoa);border-color:var(--rose)}.btn.o:hover{background:var(--blush)}
+.btn.l{background:var(--blush);border-color:var(--blush);color:var(--cocoa)}.btn.l:hover{background:#fff}.btn.g{background:none;border-color:#ffffffa0;color:#fff}.btn.g:hover{background:#ffffff20}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.top{background:var(--cocoa);color:#fff;text-align:center;padding:9px 20px;font-size:15px}
+header{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{font-size:29px;font-weight:700;text-decoration:none}.logo i{color:var(--rose)}
+.links{display:flex;gap:26px}.links a{display:flex;align-items:center;min-height:44px;font-weight:600;font-size:16px;text-decoration:none}.links a:hover{color:var(--rose)}
+details{display:none}summary{list-style:none;display:grid;place-items:center;height:44px;padding-inline:18px;border:1.5px solid var(--rose);border-radius:24px;font-weight:600;cursor:pointer}summary::-webkit-details-marker{display:none}
+details .links{position:absolute;inset:100% 0 auto;flex-direction:column;gap:2px;padding:12px 20px 20px;background:var(--cream);border-bottom:1px solid var(--line)}
+.hero{position:relative;background:var(--cocoa);color:#fff;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:4vw;align-items:center;min-height:min(720px,86vh)}
+.hero .say{position:relative;z-index:2;display:grid;gap:26px;padding-block:56px}.hero p{color:#fffd;font-size:18px;max-width:46ch}.hero em{color:var(--blush)}
+.hero>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:60% 50%;z-index:1}.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#231613e0,#231613b0 40%,#23161310 75%)}
+.strip{background:#fff;border-bottom:1px solid var(--line)}.strip .in{display:flex;flex-wrap:wrap;justify-content:space-around;gap:12px 32px;padding-block:22px;font-weight:600}
+.story .in,.contact .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,7vw,96px);align-items:center}
+.arch{position:relative;height:clamp(380px,46vw,560px);border-radius:300px 300px 18px 18px;background:var(--blush);display:grid;place-items:center;overflow:hidden}
+.arch img,.ph img{position:absolute;inset:0;height:100%;object-fit:cover}
+.col{display:grid;gap:22px;justify-items:start}
+.cakes{background:#f8eee9}.mid{text-align:center;display:grid;gap:14px;justify-items:center;margin-bottom:44px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 18px 55px #5b38301a;transition:transform .3s}.card:hover{transform:translateY(-6px)}
+.ph{position:relative;height:300px;background:var(--blush);display:grid;place-items:center}
+.ph img[src*=sugar]{object-position:50% 82%}.ph img[src*=wedding]{object-position:50% 62%}
+.tx{padding:26px;display:flex;flex-direction:column;gap:9px;flex:1}.tx p{font-size:16px}.tx b{color:var(--rose);text-decoration:underline;text-underline-offset:4px}.tx b{margin-top:auto}small{font-size:15px;font-weight:600;color:var(--rose)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}.why div{display:grid;gap:12px;justify-items:center;align-content:start;text-align:center}.why p{font-size:16px}
+.cta{background:var(--cocoa);color:#fff}.cta .in{display:grid;gap:20px;justify-items:center;text-align:center}.cta em{color:var(--blush)}.cta p{color:#fffc}
+.contact{background:#fff}.contact .in{align-items:start}
+.det{display:grid;gap:18px;margin:8px 0 0}.det div{display:flex;gap:16px;align-items:center}.det p{color:var(--cocoa)}.det a{display:inline-block;padding-block:5px;font-weight:600}
+form{background:var(--cream);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.w{grid-column:1/-1}
+label{display:grid;gap:6px;font-weight:600;font-size:16px;align-content:start}
+input,select,textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #bd766e80;border-radius:12px;background:#fff;color:var(--cocoa);font:16px/1.4 "DM Sans",system-ui,sans-serif}textarea{min-height:100px;resize:vertical}
+pre{margin:0;padding:18px;border-radius:14px;background:var(--blush);font:16px/1.5 "DM Sans",system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{background:#382824;color:#fffd;font-size:15px;padding-block:32px}footer .in{display:flex;flex-wrap:wrap;gap:8px 40px;justify-content:space-between;align-items:center}footer .logo{color:#fff}footer .logo i{color:var(--blush)}
+@media(max-width:900px){header .links{display:none}details{display:block}details[open] .links{display:flex}.cards{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:600px) and (max-width:900px){.card{flex-direction:row}.ph{flex:0 0 42%;height:auto;min-height:230px}}
+@media(max-width:760px){.hero .in,.story .in,.contact .in{grid-template-columns:minmax(0,1fr)}.hero .in{min-height:640px;align-items:end}.hero .say{gap:18px;padding-block:32px}.hero>img{height:62%}.hero::after{background:linear-gradient(#23161300 30%,#49332f 61%)}.arch{width:100%;max-width:440px;margin:auto}}
+@media(max-width:420px){form{grid-template-columns:minmax(0,1fr)}.strip .in{justify-content:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<div class="top">The perfect unusual cake for your special moment. We promise you.</div>
+<header><div class="in"><a class="logo" href="#home">Methma<i>.</i></a><nav class="links" aria-label="Main"><a href="#home">Home</a><a href="#about">Our story</a><a href="#collection">Cakes</a><a href="#why-us">Why Methma Cake</a><a href="#contact">Contact</a></nav><details id="menu"><summary>Menu</summary><nav class="links" aria-label="Menu"><a href="#home">Home</a><a href="#about">Our story</a><a href="#collection">Cakes</a><a href="#why-us">Why Methma Cake</a><a href="#contact">Contact</a></nav></details></div></header>
+<main>
+<section class="hero" id="home"><img src="photos/hero.jpg" alt="" fetchpriority=high><div class="in"><div class="say">
+<h1>Made for your <em>sweetest</em> moments</h1>
+<p>Beautifully handcrafted cakes, thoughtful details and delicious flavours, made in Negombo to make your celebrations unforgettable.</p>
+<div class="acts"><a class="btn l" href="#contact">Order your cake</a><a class="btn g" href="#collection">Explore our cakes</a></div></div></div></section>
+<div class="strip"><div class="in"><span>Made with love</span><span>Delivery available</span><span>Open every day</span></div></div>
+<section class="story band" id="about"><div class="in"><div class="arch"><img src="photos/story.jpg" alt="Handcrafted cake decorated with flowers" loading=lazy></div>
+<div class="col"><h2>More than cake. <em>A reason to celebrate.</em></h2>
+<p>At Methma Cake, we believe every celebration deserves something special. From the first swirl of frosting to the final finishing touch, each cake is created with care, creativity and a whole lot of love.</p>
+<p>Whether it’s a birthday, a milestone or a simple get-together, we’re here to add a little extra sweetness to your moment.</p>
+<a class="btn o" href="#contact">Let’s make something special</a></div></div></section>
+<section class="cakes band" id="collection"><div class="in"><div class="mid"><h2>Our sweet collection</h2><p>A little inspiration for your next celebration. Choose a favourite or tell us what you have in mind.</p></div>
+<div class="cards"><a class="card" href="#contact" data-o="Wedding cake"><div class="ph"><img src="photos/wedding.jpg" alt="White tiered wedding cake with pink and cream roses" loading=lazy></div><div class="tx"><small>For the big day</small><h3>Wedding cakes</h3><p>Themed cakes and full cake structures for your wedding.</p><b>Ask about this</b></div></a>
+<a class="card" href="#contact" data-o="Celebration cake"><div class="ph"><img src="photos/celebration.jpg" alt="Chocolate celebration cake" loading=lazy></div><div class="tx"><small>Rich and indulgent</small><h3>Celebration cakes</h3><p>The centrepiece your special day deserves, finished with beautiful details.</p><b>Ask about this</b></div></a>
+<a class="card" href="#contact" data-o="Custom cake"><div class="ph"><img src="photos/custom.jpg" alt="Tiered cake with strawberries and blueberries" loading=lazy></div><div class="tx"><small>Made just for you</small><h3>Custom creations</h3><p>Your idea, your colours, your occasion. Let’s bring your cake vision to life.</p><b>Ask about this</b></div></a>
+<a class="card" href="#contact" data-o="Sugar art"><div class="ph"><img src="photos/sugar.jpg" alt="White cake with large sugar roses" loading=lazy></div><div class="tx"><small>The finishing touch</small><h3>Sugar art</h3><p>Flowers and decorations shaped in sugar.</p><b>Ask about this</b></div></a>
+<a class="card" href="#contact" data-o="Cupcakes and treats"><div class="ph"><img src="photos/treats.jpg" alt="Cupcakes with pink frosting and strawberries" loading=lazy></div><div class="tx"><small>Small bites, big joy</small><h3>Cupcakes and treats</h3><p>Little bites of happiness, perfect for sharing, gifting and enjoying.</p><b>Ask about this</b></div></a>
+<a class="card" href="#contact" data-o="Short eats"><div class="ph"><img src="photos/savoury.jpg" alt="Fried savoury pastries on a wooden tray" loading=lazy></div><div class="tx"><small>Something savoury</small><h3>Short eats</h3><p>Savoury bites to go with the cake.</p><b>Ask about this</b></div></a></div></div></section>
+<section class="band" id="why-us"><div class="in"><div class="mid"><h2>The little things matter</h2></div><div class="why">
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3 14.500 3 8.500A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 9 2C21 14.500 12 20 12 20Z"/></svg><h3>Made with love</h3><p>Care and attention in every little detail.</p></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200Z"/></svg><h3>Personal designs</h3><p>A cake that feels uniquely yours.</p></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M2 20h20M4 15q2 2 4 0t4 0 4 0 4 0M8 10V7M12 10V7M16 10V7M8 4v.01M12 4v.01M16 4v.01"/></svg><h3>Sweet moments</h3><p>Created to make your celebrations memorable.</p></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-4.500A8.500 8.500 0 1 1 9 19Z"/></svg><h3>Here to help</h3><p>Let’s talk through your ideas and plans.</p></div></div></div></section>
+<section class="cta band"><div class="in"><h2>Have a sweet idea <em>in mind?</em></h2><p>Tell us what you’re celebrating and let’s create a cake worth remembering.</p><a class="btn l" href="https://wa.me/94774768708" target="_blank" rel="noopener">Chat on WhatsApp</a></div></section>
+<section class="contact band" id="contact"><div class="in"><div class="col"><h2>Let’s make it <em>a sweet one</em></h2><p>Ready to order or have a question? Fill in what you know and send it on WhatsApp or by email. We’d love to hear from you.</p>
+<div class="det"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 12l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><p><a href="https://wa.me/94774768708" target="_blank" rel="noopener">+94 77 476 8708</a> (WhatsApp)<br><a href="tel:+94312220737">+94 31 222 0737</a></p></div>
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.500-4.500A8.500 8.500 0 1 1 9 19Z"/></svg><p><a href="mailto:methmacake@gmail.com">methmacake@gmail.com</a></p></div>
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.500"/></svg><p>324/9 Farm Waththa, Prison Road, Kattuwa, Negombo 11500<br><a href="https://www.google.com/maps/dir/?api=1&amp;destination=7.234040,79.857841" target="_blank" rel="noopener">Get directions</a></p></div>
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b id="open">Opening hours</b><br>Monday to Saturday, 8 am to 8 pm<br>Sunday, 11 am to 8 pm</p></div>
+<div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7.500a.8.800 0 0 1 .8-.8H17Z"/></svg><p><a href="https://www.facebook.com/share/1Af3zU1Tmg/" target="_blank" rel="noopener">Methma Cake on Facebook</a></p></div></div></div>
+<form id="f"><h3 class="w">Send an enquiry</h3>
+<label>Your name<input id="who" autocomplete="name"></label><label>Date needed<input id="day" type="date"></label>
+<label>What are you celebrating?<select id="event"><option>Birthday</option><option>Wedding or engagement</option><option>Anniversary</option><option>Baby shower</option><option>Other special occasion</option></select></label>
+<label>What would you like?<select id="kind"><option>Celebration cake</option><option>Wedding cake</option><option>Custom cake</option><option>Cupcakes and treats</option><option>Sugar art</option><option>Short eats</option></select></label>
+<label class="w">Tell us about your cake<textarea id="idea" placeholder="Flavour, size, design ideas"></textarea></label>
+<pre class="w" id="msg" aria-label="Your message"></pre>
+<div class="acts w"><a class="btn" id="send" href="https://wa.me/94774768708" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn o" id="mail" href="mailto:methmacake@gmail.com">Send by email</a></div></form></div></section>
+</main>
+<footer><div class="in"><span class="logo">Methma<i>.</i></span><span>Handcrafted with love. Shared with happiness.</span><span>© <span id="year">2026</span> Methma Cake</span></div></footer>
+<script>{
+const $=i=>document.getElementById(i),z=n=>String(n).padStart(2,'0'),t=new Date();
+$('year').textContent=t.getFullYear();$('day').min=`${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;
+const write=()=>{const v=i=>$(i).value.trim(),d=v('day'),L=['Hello Methma Cake, I would like to ask about an order.','','Occasion: '+v('event'),'Order: '+v('kind')];
+if(d){const [y,m,a]=d.split('-').map(Number);L.push('Date needed: '+new Date(y,m-1,a).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}
+if(v('idea'))L.push('Details: '+v('idea'));if(v('who'))L.push('Name: '+v('who'));
+const s=L.join('\n'),e=encodeURIComponent;$('msg').textContent=s;$('send').href='https://wa.me/94774768708?text='+e(s);$('mail').href='mailto:methmacake@gmail.com?subject='+e('Cake enquiry'+(v('who')?' from '+v('who'):''))+'&body='+e(s.replace(/\n/g,'\r\n'))};
+for(const x of['input','change'])$('f').addEventListener(x,write);$('f').addEventListener('submit',e=>e.preventDefault());write();
+document.querySelectorAll('[data-o]').forEach(a=>a.addEventListener('click',()=>{$('kind').value=a.dataset.o;if(a.dataset.o=='Wedding cake')$('event').value='Wedding or engagement';$('kind').dispatchEvent(new Event('input',{bubbles:true}))}));
+$('menu').addEventListener('click',e=>{if(e.target.tagName=='A')$('menu').open=false});
+// Shop time is Sri Lanka time (UTC+5:30), wherever the visitor is
+const n=new Date(Date.now()+198e5),w=n.getUTCDay(),h=n.getUTCHours(),from=w?8:11;
+$('open').textContent=h>=from&&h<20?'Open now until 8 pm':h<from?`Opens today at ${from} am`:`Opens tomorrow at ${w==6?11:8} am`;
+}</script>
+</body></html>
