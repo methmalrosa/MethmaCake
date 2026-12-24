@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6cyofA12eepLnySSGOExzSl8TaIybKKkbwTKa0TxqJc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Methma Cake | Custom cakes in Negombo</title>
 <meta name="description" content="Methma Cake: handcrafted wedding, birthday and celebration cakes in Negombo, made with love.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f4">
@@ -12,7 +13,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--cream);color:var(--cocoa);font:17px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.logo{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,5.6vw,72px)}h2{font-size:clamp(34px,4vw,50px)}h3{font-size:25px}
-h1 em,h2 em{color:var(--rose)}p{margin:0;max-width:60ch}section p{color:var(--muted)}a{color:inherit}svg,img{display:block;width:100%}
+h1 em,h2 em{color:var(--rose)}p{margin:0;max-width:60ch}section p{color:var(--muted)}a{color:inherit}svg,img{display:block;width:100%}img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .in{max-width:1240px;margin:auto;padding-inline:max(20px,4vw)}.band{padding-block:clamp(60px,8vw,116px)}
 .ic{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--blush);fill:none;stroke:var(--rose);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -123,6 +124,8 @@ $('box').addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(at-1);if(e.ke
 let tx=0;$('pic').addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});$('pic').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)show(at+(d<0?1:-1))});
 $('like').addEventListener('click',()=>{$('box').close();$('kind').value=B[at].dataset.k;if(B[at].dataset.k=='Wedding cake')$('event').value='Wedding or engagement';if(!$('idea').value||$('idea').value.startsWith('Like the gallery photo: '))$('idea').value='Like the gallery photo: '+$('cap').textContent;for(const i of['kind','event','idea'])$(i).dispatchEvent(new Event('input',{bubbles:true}))});
 $('menu').addEventListener('click',e=>{if(e.target.tagName=='A')$('menu').open=false});
+// Photos: no right-click, long-press or drag saving
+for(const x of['contextmenu','dragstart'])document.addEventListener(x,e=>{if(e.target.tagName=='IMG')e.preventDefault()});
 // Shop time is Sri Lanka time (UTC+5:30), wherever the visitor is
 const n=new Date(Date.now()+198e5),w=n.getUTCDay(),h=n.getUTCHours(),from=w?8:11;
 $('open').textContent=h>=from&&h<20?'Open now until 8 pm':h<from?`Opens today at ${from} am`:`Opens tomorrow at ${w==6?11:8} am`;
